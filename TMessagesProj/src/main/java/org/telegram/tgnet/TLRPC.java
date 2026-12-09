@@ -3711,8 +3711,106 @@ public class TLRPC {
                 case 0x5f4f9247:
                     result = new TL_contactLinkUnknown();
                     break;
+                case TL_contactLinkHasPhone_layer99.constructor:
+                    result = new TL_contactLinkHasPhone_layer99();
+                    break;
+                case TL_contacts_myLinkEmpty_layer23.constructor:
+                    result = new TL_contacts_myLinkEmpty_layer23();
+                    break;
+                case TL_contacts_myLinkRequested_layer23.constructor:
+                    result = new TL_contacts_myLinkRequested_layer23();
+                    break;
+                case TL_contacts_myLinkContact_layer23.constructor:
+                    result = new TL_contacts_myLinkContact_layer23();
+                    break;
+                case TL_contacts_foreignLinkUnknown_layer23.constructor:
+                    result = new TL_contacts_foreignLinkUnknown_layer23();
+                    break;
+                case TL_contacts_foreignLinkRequested_layer23.constructor:
+                    result = new TL_contacts_foreignLinkRequested_layer23();
+                    break;
+                case TL_contacts_foreignLinkMutual_layer23.constructor:
+                    result = new TL_contacts_foreignLinkMutual_layer23();
+                    break;
             }
             return TLdeserialize(ContactLink_layer101.class, result, stream, constructor, exception);
+        }
+    }
+
+    public static class TL_contactLinkHasPhone_layer99 extends ContactLink_layer101 {
+        public static final int constructor = 0x268f3fbd;
+
+        @Override
+        public void serializeToStream(OutputSerializedData stream) {
+            stream.writeInt32(constructor);
+        }
+    }
+
+    public static class TL_contacts_myLinkEmpty_layer23 extends ContactLink_layer101 {
+        public static final int constructor = 0xd22a1c60;
+
+        @Override
+        public void serializeToStream(OutputSerializedData stream) {
+            stream.writeInt32(constructor);
+        }
+    }
+
+    public static class TL_contacts_myLinkRequested_layer23 extends ContactLink_layer101 {
+        public static final int constructor = 0x6c69efee;
+        public boolean contact;
+
+        @Override
+        public void readParams(InputSerializedData stream, boolean exception) {
+            contact = stream.readBool(exception);
+        }
+
+        @Override
+        public void serializeToStream(OutputSerializedData stream) {
+            stream.writeInt32(constructor);
+            stream.writeBool(contact);
+        }
+    }
+
+    public static class TL_contacts_myLinkContact_layer23 extends ContactLink_layer101 {
+        public static final int constructor = 0xc240ebd9;
+
+        @Override
+        public void serializeToStream(OutputSerializedData stream) {
+            stream.writeInt32(constructor);
+        }
+    }
+
+    public static class TL_contacts_foreignLinkUnknown_layer23 extends ContactLink_layer101 {
+        public static final int constructor = 0x133421f8;
+
+        @Override
+        public void serializeToStream(OutputSerializedData stream) {
+            stream.writeInt32(constructor);
+        }
+    }
+
+    public static class TL_contacts_foreignLinkRequested_layer23 extends ContactLink_layer101 {
+        public static final int constructor = 0xa7801f47;
+        public boolean has_phone;
+
+        @Override
+        public void readParams(InputSerializedData stream, boolean exception) {
+            has_phone = stream.readBool(exception);
+        }
+
+        @Override
+        public void serializeToStream(OutputSerializedData stream) {
+            stream.writeInt32(constructor);
+            stream.writeBool(has_phone);
+        }
+    }
+
+    public static class TL_contacts_foreignLinkMutual_layer23 extends ContactLink_layer101 {
+        public static final int constructor = 0x1bea8ce1;
+
+        @Override
+        public void serializeToStream(OutputSerializedData stream) {
+            stream.writeInt32(constructor);
         }
     }
 
@@ -3748,7 +3846,12 @@ public class TLRPC {
         public User user;
 
         public static TL_contacts_link_layer101 TLdeserialize(InputSerializedData stream, int constructor, boolean exception) {
-            final TL_contacts_link_layer101 result = TL_contacts_link_layer101.constructor != constructor ? null : new TL_contacts_link_layer101();
+            final TL_contacts_link_layer101 result;
+            if (constructor == TL_contacts_link_layer23.constructor) {
+                result = new TL_contacts_link_layer23();
+            } else {
+                result = constructor == TL_contacts_link_layer101.constructor ? new TL_contacts_link_layer101() : null;
+            }
             return TLdeserialize(TL_contacts_link_layer101.class, result, stream, constructor, exception);
         }
 
@@ -3758,6 +3861,18 @@ public class TLRPC {
             user = User.TLdeserialize(stream, stream.readInt32(exception), exception);
         }
 
+        public void serializeToStream(OutputSerializedData stream) {
+            stream.writeInt32(constructor);
+            my_link.serializeToStream(stream);
+            foreign_link.serializeToStream(stream);
+            user.serializeToStream(stream);
+        }
+    }
+
+    public static class TL_contacts_link_layer23 extends TL_contacts_link_layer101 {
+        public static final int constructor = 0xeccd1d55;
+
+        @Override
         public void serializeToStream(OutputSerializedData stream) {
             stream.writeInt32(constructor);
             my_link.serializeToStream(stream);
@@ -4487,6 +4602,9 @@ public class TLRPC {
                     break;
                 case 0x7d09c27e:
                     result = new TL_secureFile();
+                    break;
+                case TL_secureFile_layer142.constructor:
+                    result = new TL_secureFile_layer142();
                     break;
             }
             return TLdeserialize(SecureFile.class, result, stream, constructor, exception);
@@ -6471,8 +6589,78 @@ public class TLRPC {
                 case TL_peerSettings_layer176.constructor:
                     result = new TL_peerSettings_layer176();
                     break;
+                case TL_peerSettings_layer115.constructor:
+                    result = new TL_peerSettings_layer115();
+                    break;
+                case TL_peerSettings_layer134.constructor:
+                    result = new TL_peerSettings_layer134();
+                    break;
             }
             return TLdeserialize(PeerSettings.class, result, stream, constructor, exception);
+        }
+    }
+
+    public static class TL_peerSettings_layer115 extends PeerSettings {
+        public static final int constructor = 0x8182a02d;
+
+        @Override
+        public void readParams(InputSerializedData stream, boolean exception) {
+            flags = stream.readInt32(exception);
+            report_spam = hasFlag(flags, 1);
+            add_contact = hasFlag(flags, 2);
+            block_contact = hasFlag(flags, 4);
+            share_contact = hasFlag(flags, 8);
+            need_contacts_exception = hasFlag(flags, 16);
+            report_geo = hasFlag(flags, 32);
+        }
+
+        @Override
+        public void serializeToStream(OutputSerializedData stream) {
+            stream.writeInt32(constructor);
+            flags = setFlag(flags, 1, report_spam);
+            flags = setFlag(flags, 2, add_contact);
+            flags = setFlag(flags, 4, block_contact);
+            flags = setFlag(flags, 8, share_contact);
+            flags = setFlag(flags, 16, need_contacts_exception);
+            flags = setFlag(flags, 32, report_geo);
+            stream.writeInt32(flags);
+        }
+    }
+
+    public static class TL_peerSettings_layer134 extends PeerSettings {
+        public static final int constructor = 0x733f2961;
+
+        @Override
+        public void readParams(InputSerializedData stream, boolean exception) {
+            flags = stream.readInt32(exception);
+            report_spam = hasFlag(flags, 1);
+            add_contact = hasFlag(flags, 2);
+            block_contact = hasFlag(flags, 4);
+            share_contact = hasFlag(flags, 8);
+            need_contacts_exception = hasFlag(flags, 16);
+            report_geo = hasFlag(flags, 32);
+            autoarchived = hasFlag(flags, 128);
+            invite_members = hasFlag(flags, 256);
+            if (hasFlag(flags, 64)) {
+                geo_distance = stream.readInt32(exception);
+            }
+        }
+
+        @Override
+        public void serializeToStream(OutputSerializedData stream) {
+            stream.writeInt32(constructor);
+            flags = setFlag(flags, 1, report_spam);
+            flags = setFlag(flags, 2, add_contact);
+            flags = setFlag(flags, 4, block_contact);
+            flags = setFlag(flags, 8, share_contact);
+            flags = setFlag(flags, 16, need_contacts_exception);
+            flags = setFlag(flags, 32, report_geo);
+            flags = setFlag(flags, 128, autoarchived);
+            flags = setFlag(flags, 256, invite_members);
+            stream.writeInt32(flags);
+            if (hasFlag(flags, 64)) {
+                stream.writeInt32(geo_distance);
+            }
         }
     }
 
@@ -7056,8 +7244,7 @@ public class TLRPC {
         public static final int constructor = 0xfa58b6d4;
 
         public static TL_themeSettings TLdeserialize(InputSerializedData stream, int constructor, boolean exception) {
-            final TL_themeSettings result = TL_themeSettings.constructor != constructor ? null : new TL_themeSettings();
-            return TLdeserialize(TL_themeSettings.class, result, stream, constructor, exception);
+            return (TL_themeSettings) ThemeSettings.TLdeserialize(stream, constructor, exception);
         }
 
         public void readParams(InputSerializedData stream, boolean exception) {
@@ -7094,7 +7281,7 @@ public class TLRPC {
         }
     }
 
-    public static class TL_themeSettings_layer132 extends ThemeSettings {
+    public static class TL_themeSettings_layer132 extends TL_themeSettings {
         public static final int constructor = 0x8db4e76c;
 
         public void readParams(InputSerializedData stream, boolean exception) {
@@ -7125,7 +7312,7 @@ public class TLRPC {
         }
     }
 
-    public static class TL_themeSettings_layer131 extends ThemeSettings {
+    public static class TL_themeSettings_layer131 extends TL_themeSettings {
         public static final int constructor = 0x9c14984a;
 
         public void readParams(InputSerializedData stream, boolean exception) {
@@ -8818,8 +9005,37 @@ public class TLRPC {
                 case 0x70a68512:
                     result = new TL_peerNotifySettingsEmpty_layer77();
                     break;
+                case TL_peerNotifySettings_layer1.constructor:
+                    result = new TL_peerNotifySettings_layer1();
+                    break;
             }
             return TLdeserialize(PeerNotifySettings.class, result, stream, constructor, exception);
+        }
+    }
+
+    public static class TL_peerNotifySettings_layer1 extends PeerNotifySettings {
+        public static final int constructor = 0xddbcd4a5;
+        private int eventsConstructor = 0xadd53cb3;
+
+        @Override
+        public void readParams(InputSerializedData stream, boolean exception) {
+            mute_until = stream.readInt32(exception);
+            sound = stream.readString(exception);
+            show_previews = stream.readBool(exception);
+            eventsConstructor = stream.readInt32(exception);
+            if (eventsConstructor != 0xadd53cb3 && eventsConstructor != 0x6d1ded88) {
+                TLParseException.doThrowOrLog(stream, "PeerNotifyEvents", eventsConstructor, exception);
+            }
+            events_mask = eventsConstructor == 0x6d1ded88 ? -1 : 0;
+        }
+
+        @Override
+        public void serializeToStream(OutputSerializedData stream) {
+            stream.writeInt32(constructor);
+            stream.writeInt32(mute_until);
+            stream.writeString(sound);
+            stream.writeBool(show_previews);
+            stream.writeInt32(eventsConstructor);
         }
     }
 
@@ -11264,6 +11480,12 @@ public class TLRPC {
                 case TL_channelFull_layer89.constructor:
                     result = new TL_channelFull_layer89();
                     break;
+                case TL_chatFull_layer27.constructor:
+                    result = new TL_chatFull_layer27();
+                    break;
+                case TL_chatFull_layer30.constructor:
+                    result = new TL_chatFull_layer30();
+                    break;
             }
             result = TLdeserialize(ChatFull.class, result, stream, constructor, exception);
             if (result != null && result.available_reactions == null) {
@@ -11280,6 +11502,54 @@ public class TLRPC {
                 }
             }
             return result;
+        }
+    }
+
+    public static class TL_chatFull_layer27 extends TL_chatFull {
+        public static final int constructor = 0x630e61be;
+
+        @Override
+        public void readParams(InputSerializedData stream, boolean exception) {
+            id = stream.readInt32(exception);
+            participants = ChatParticipants.TLdeserialize(stream, stream.readInt32(exception), exception);
+            chat_photo = Photo.TLdeserialize(stream, stream.readInt32(exception), exception);
+            notify_settings = PeerNotifySettings.TLdeserialize(stream, stream.readInt32(exception), exception);
+        }
+
+        @Override
+        public void serializeToStream(OutputSerializedData stream) {
+            stream.writeInt32(constructor);
+            stream.writeInt32((int) id);
+            participants.serializeToStream(stream);
+            chat_photo.serializeToStream(stream);
+            notify_settings.serializeToStream(stream);
+        }
+    }
+
+    public static class TL_chatFull_layer30 extends TL_chatFull {
+        public static final int constructor = 0xcade0791;
+        private ExportedChatInvite wire_invite;
+
+        @Override
+        public void readParams(InputSerializedData stream, boolean exception) {
+            id = stream.readInt32(exception);
+            participants = ChatParticipants.TLdeserialize(stream, stream.readInt32(exception), exception);
+            chat_photo = Photo.TLdeserialize(stream, stream.readInt32(exception), exception);
+            notify_settings = PeerNotifySettings.TLdeserialize(stream, stream.readInt32(exception), exception);
+            wire_invite = ExportedChatInvite.TLdeserialize(stream, stream.readInt32(exception), exception);
+            if (wire_invite instanceof TL_chatInviteExported) {
+                exported_invite = (TL_chatInviteExported) wire_invite;
+            }
+        }
+
+        @Override
+        public void serializeToStream(OutputSerializedData stream) {
+            stream.writeInt32(constructor);
+            stream.writeInt32((int) id);
+            participants.serializeToStream(stream);
+            chat_photo.serializeToStream(stream);
+            notify_settings.serializeToStream(stream);
+            wire_invite.serializeToStream(stream);
         }
     }
 
@@ -16216,7 +16486,7 @@ public class TLRPC {
             has_scheduled = (flags & 524288) != 0;
             can_view_stats = (flags & 1048576) != 0;
             blocked = (flags & 4194304) != 0;
-            id = stream.readInt64(exception);
+            id = stream.readInt32(exception);
             about = stream.readString(exception);
             if ((flags & 1) != 0) {
                 participants_count = stream.readInt32(exception);
@@ -16243,7 +16513,7 @@ public class TLRPC {
             }
             bot_info = Vector.deserialize(stream, TL_bots.BotInfo::TLdeserialize, exception);
             if ((flags & 16) != 0) {
-                migrated_from_chat_id = stream.readInt64(exception);
+                migrated_from_chat_id = stream.readInt32(exception);
             }
             if ((flags & 16) != 0) {
                 migrated_from_max_id = stream.readInt32(exception);
@@ -16261,7 +16531,7 @@ public class TLRPC {
                 folder_id = stream.readInt32(exception);
             }
             if ((flags & 16384) != 0) {
-                linked_chat_id = stream.readInt64(exception);
+                linked_chat_id = stream.readInt32(exception);
             }
             if ((flags & 32768) != 0) {
                 location = ChannelLocation.TLdeserialize(stream, stream.readInt32(exception), exception);
@@ -16301,7 +16571,7 @@ public class TLRPC {
             flags = can_view_stats ? (flags | 1048576) : (flags &~ 1048576);
             flags = blocked ? (flags | 4194304) : (flags &~ 4194304);
             stream.writeInt32(flags);
-            stream.writeInt64(id);
+            stream.writeInt32((int) id);
             stream.writeString(about);
             if ((flags & 1) != 0) {
                 stream.writeInt32(participants_count);
@@ -16328,7 +16598,7 @@ public class TLRPC {
             }
             Vector.serialize(stream, bot_info);
             if ((flags & 16) != 0) {
-                stream.writeInt64(migrated_from_chat_id);
+                stream.writeInt32((int) migrated_from_chat_id);
             }
             if ((flags & 16) != 0) {
                 stream.writeInt32(migrated_from_max_id);
@@ -16346,7 +16616,7 @@ public class TLRPC {
                 stream.writeInt32(folder_id);
             }
             if ((flags & 16384) != 0) {
-                stream.writeInt64(linked_chat_id);
+                stream.writeInt32((int) linked_chat_id);
             }
             if ((flags & 32768) != 0) {
                 location.serializeToStream(stream);
@@ -18649,6 +18919,8 @@ public class TLRPC {
 
         public static KeyboardButton fromConstructor(int constructor) {
             switch (constructor) {
+                case TL_keyboardButtonSwitchInline_layer54.constructor:
+                    return new TL_keyboardButtonSwitchInline_layer54();
                 case TL_keyboardButtonSimpleWebView.constructor:
                     return new TL_keyboardButtonSimpleWebView();
                 case TL_keyboardButtonSimpleWebView_layer223.constructor:
@@ -18729,6 +19001,23 @@ public class TLRPC {
 
         public static KeyboardButton TLdeserialize(InputSerializedData stream, int constructor, boolean exception) {
             return TLdeserialize(KeyboardButton.class, fromConstructor(constructor), stream, constructor, exception);
+        }
+    }
+
+    public static class TL_keyboardButtonSwitchInline_layer54 extends TL_keyboardButtonSwitchInline {
+        public static final int constructor = 0xea1b7a14;
+
+        @Override
+        public void readParams(InputSerializedData stream, boolean exception) {
+            text = stream.readString(exception);
+            query = stream.readString(exception);
+        }
+
+        @Override
+        public void serializeToStream(OutputSerializedData stream) {
+            stream.writeInt32(constructor);
+            stream.writeString(text);
+            stream.writeString(query);
         }
     }
 
@@ -21136,7 +21425,12 @@ public class TLRPC {
         public byte[] hash;
 
         public static TL_secureValue TLdeserialize(InputSerializedData stream, int constructor, boolean exception) {
-            final TL_secureValue result = TL_secureValue.constructor != constructor ? null : new TL_secureValue();
+            final TL_secureValue result;
+            if (constructor == TL_secureValue_layer84.constructor) {
+                result = new TL_secureValue_layer84();
+            } else {
+                result = constructor == TL_secureValue.constructor ? new TL_secureValue() : null;
+            }
             return TLdeserialize(TL_secureValue.class, result, stream, constructor, exception);
         }
 
@@ -21190,6 +21484,61 @@ public class TLRPC {
                 Vector.serialize(stream, files);
             }
             if ((flags & 32) != 0) {
+                plain_data.serializeToStream(stream);
+            }
+            stream.writeByteArray(hash);
+        }
+    }
+
+    public static class TL_secureValue_layer84 extends TL_secureValue {
+        public static final int constructor = 0xb4b4b699;
+
+        @Override
+        public void readParams(InputSerializedData stream, boolean exception) {
+            flags = stream.readInt32(exception);
+            type = SecureValueType.TLdeserialize(stream, stream.readInt32(exception), exception);
+            if (hasFlag(flags, 1)) {
+                data = TL_secureData.TLdeserialize(stream, stream.readInt32(exception), exception);
+            }
+            if (hasFlag(flags, 2)) {
+                front_side = SecureFile.TLdeserialize(stream, stream.readInt32(exception), exception);
+            }
+            if (hasFlag(flags, 4)) {
+                reverse_side = SecureFile.TLdeserialize(stream, stream.readInt32(exception), exception);
+            }
+            if (hasFlag(flags, 8)) {
+                selfie = SecureFile.TLdeserialize(stream, stream.readInt32(exception), exception);
+            }
+            if (hasFlag(flags, 16)) {
+                files = Vector.deserialize(stream, SecureFile::TLdeserialize, exception);
+            }
+            if (hasFlag(flags, 32)) {
+                plain_data = SecurePlainData.TLdeserialize(stream, stream.readInt32(exception), exception);
+            }
+            hash = stream.readByteArray(exception);
+        }
+
+        @Override
+        public void serializeToStream(OutputSerializedData stream) {
+            stream.writeInt32(constructor);
+            stream.writeInt32(flags);
+            type.serializeToStream(stream);
+            if (hasFlag(flags, 1)) {
+                data.serializeToStream(stream);
+            }
+            if (hasFlag(flags, 2)) {
+                front_side.serializeToStream(stream);
+            }
+            if (hasFlag(flags, 4)) {
+                reverse_side.serializeToStream(stream);
+            }
+            if (hasFlag(flags, 8)) {
+                selfie.serializeToStream(stream);
+            }
+            if (hasFlag(flags, 16)) {
+                Vector.serialize(stream, files);
+            }
+            if (hasFlag(flags, 32)) {
                 plain_data.serializeToStream(stream);
             }
             stream.writeByteArray(hash);
@@ -22219,8 +22568,106 @@ public class TLRPC {
                 case TL_userSelf_old2.constructor:
                     result = new TL_userSelf_old2();
                     break;
+                case TL_user_layer44.constructor:
+                    result = new TL_user_layer44();
+                    break;
             }
             return TLdeserialize(User.class, result, stream, constructor, exception);
+        }
+    }
+
+    public static class TL_user_layer44 extends TL_user {
+        public static final int constructor = 0x603539b4;
+        private String legacy_restriction_reason;
+
+        @Override
+        public void readParams(InputSerializedData stream, boolean exception) {
+            flags = stream.readInt32(exception);
+            self = hasFlag(flags, 1024);
+            contact = hasFlag(flags, 2048);
+            mutual_contact = hasFlag(flags, 4096);
+            deleted = hasFlag(flags, 8192);
+            bot_chat_history = hasFlag(flags, 32768);
+            bot_nochats = hasFlag(flags, 65536);
+            verified = hasFlag(flags, 131072);
+            id = stream.readInt32(exception);
+            if (hasFlag(flags, 1)) {
+                access_hash = stream.readInt64(exception);
+            }
+            if (hasFlag(flags, 2)) {
+                first_name = stream.readString(exception);
+            }
+            if (hasFlag(flags, 4)) {
+                last_name = stream.readString(exception);
+            }
+            if (hasFlag(flags, 8)) {
+                username = stream.readString(exception);
+            }
+            if (hasFlag(flags, 16)) {
+                phone = stream.readString(exception);
+            }
+            if (hasFlag(flags, 32)) {
+                photo = UserProfilePhoto.TLdeserialize(stream, stream.readInt32(exception), exception);
+            }
+            if (hasFlag(flags, 64)) {
+                status = UserStatus.TLdeserialize(stream, stream.readInt32(exception), exception);
+            }
+            if (hasFlag(flags, 16384)) {
+                bot_info_version = stream.readInt32(exception);
+            }
+            if (hasFlag(flags, 262144)) {
+                legacy_restriction_reason = stream.readString(exception);
+            }
+            bot = hasFlag(flags, 16384);
+            restricted = hasFlag(flags, 262144);
+            if (restricted) {
+                final TL_reastrictionReason reason = new TL_reastrictionReason();
+                reason.platform = "all";
+                reason.reason = "legacy";
+                reason.text = legacy_restriction_reason;
+                restriction_reason.add(reason);
+            }
+        }
+
+        @Override
+        public void serializeToStream(OutputSerializedData stream) {
+            stream.writeInt32(constructor);
+            flags = setFlag(flags, 1024, self);
+            flags = setFlag(flags, 2048, contact);
+            flags = setFlag(flags, 4096, mutual_contact);
+            flags = setFlag(flags, 8192, deleted);
+            flags = setFlag(flags, 32768, bot_chat_history);
+            flags = setFlag(flags, 65536, bot_nochats);
+            flags = setFlag(flags, 131072, verified);
+            stream.writeInt32(flags);
+            stream.writeInt32((int) id);
+            if (hasFlag(flags, 1)) {
+                stream.writeInt64(access_hash);
+            }
+            if (hasFlag(flags, 2)) {
+                stream.writeString(first_name);
+            }
+            if (hasFlag(flags, 4)) {
+                stream.writeString(last_name);
+            }
+            if (hasFlag(flags, 8)) {
+                stream.writeString(username);
+            }
+            if (hasFlag(flags, 16)) {
+                stream.writeString(phone);
+            }
+            if (hasFlag(flags, 32)) {
+                photo.serializeToStream(stream);
+            }
+            if (hasFlag(flags, 64)) {
+                status.serializeToStream(stream);
+            }
+            if (hasFlag(flags, 16384)) {
+                stream.writeInt32(bot_info_version);
+            }
+            if (hasFlag(flags, 262144)) {
+                stream.writeString(legacy_restriction_reason);
+            }
         }
     }
 
@@ -25484,6 +25931,14 @@ public class TLRPC {
 
         private static MessageAction fromConstructor(int constructor) {
             switch (constructor) {
+                case TL_messageActionStarGift_telegram_layer211.constructor:
+                    return new TL_messageActionStarGift_telegram_layer211();
+                case TL_messageActionContactSignUp_layer90.constructor:
+                    return new TL_messageActionContactSignUp_layer90();
+                case TL_messageActionGiftPremium_layer156.constructor:
+                    return new TL_messageActionGiftPremium_layer156();
+                case TL_messageActionChatDeletePhoto_layer220.constructor:
+                    return new TL_messageActionChatDeletePhoto_layer220();
                 case TL_messageActionSuggestBirthday.constructor:
                     return new TL_messageActionSuggestBirthday();
                 case 0x555555F5:
@@ -25704,6 +26159,52 @@ public class TLRPC {
 
         public static MessageAction TLdeserialize(InputSerializedData stream, int constructor, boolean exception) {
             return TLdeserialize(MessageAction.class, fromConstructor(constructor), stream, constructor, exception);
+        }
+    }
+
+    public static class TL_messageActionContactSignUp_layer90 extends TL_messageActionContactSignUp {
+        public static final int constructor = 0x70ef8294;
+        public boolean silent;
+
+        @Override
+        public void readParams(InputSerializedData stream, boolean exception) {
+            flags = stream.readInt32(exception);
+            silent = hasFlag(flags, 1);
+        }
+
+        @Override
+        public void serializeToStream(OutputSerializedData stream) {
+            stream.writeInt32(constructor);
+            flags = setFlag(flags, 1, silent);
+            stream.writeInt32(flags);
+        }
+    }
+
+    public static class TL_messageActionGiftPremium_layer156 extends TL_messageActionGiftPremium {
+        public static final int constructor = 0xaba0f5c6;
+
+        @Override
+        public void readParams(InputSerializedData stream, boolean exception) {
+            currency = stream.readString(exception);
+            amount = stream.readInt64(exception);
+            months = stream.readInt32(exception);
+        }
+
+        @Override
+        public void serializeToStream(OutputSerializedData stream) {
+            stream.writeInt32(constructor);
+            stream.writeString(currency);
+            stream.writeInt64(amount);
+            stream.writeInt32(months);
+        }
+    }
+
+    public static class TL_messageActionChatDeletePhoto_layer220 extends TL_messageActionChatDeletePhoto {
+        public static final int constructor = 0x95e3f807;
+
+        @Override
+        public void serializeToStream(OutputSerializedData stream) {
+            stream.writeInt32(constructor);
         }
     }
 
@@ -30807,8 +31308,166 @@ public class TLRPC {
                 case TL_inputMediaTodo.constructor:
                     result = new TL_inputMediaTodo();
                     break;
+                case TL_inputMediaUploadedDocument_layer197.constructor:
+                    result = new TL_inputMediaUploadedDocument_layer197();
+                    break;
+                case TL_inputMediaDocumentExternal_layer197.constructor:
+                    result = new TL_inputMediaDocumentExternal_layer197();
+                    break;
+                case TL_inputMediaDocument_layer197.constructor:
+                    result = new TL_inputMediaDocument_layer197();
+                    break;
+                case TL_inputMediaInvoice_layer180.constructor:
+                    result = new TL_inputMediaInvoice_layer180();
+                    break;
             }
             return TLdeserialize(InputMedia.class, result, stream, constructor, exception);
+        }
+    }
+
+    public static class TL_inputMediaUploadedDocument_layer197 extends TL_inputMediaUploadedDocument {
+        public static final int constructor = 0x5b38c6c1;
+
+        @Override
+        public void readParams(InputSerializedData stream, boolean exception) {
+            flags = stream.readInt32(exception);
+            nosound_video = hasFlag(flags, 8);
+            force_file = hasFlag(flags, 16);
+            spoiler = hasFlag(flags, 32);
+            file = InputFile.TLdeserialize(stream, stream.readInt32(exception), exception);
+            if (hasFlag(flags, 4)) {
+                thumb = InputFile.TLdeserialize(stream, stream.readInt32(exception), exception);
+            }
+            mime_type = stream.readString(exception);
+            attributes = Vector.deserialize(stream, DocumentAttribute::TLdeserialize, exception);
+            if (hasFlag(flags, 1)) {
+                stickers = Vector.deserialize(stream, InputDocument::TLdeserialize, exception);
+            }
+            if (hasFlag(flags, 2)) {
+                ttl_seconds = stream.readInt32(exception);
+            }
+        }
+
+        @Override
+        public void serializeToStream(OutputSerializedData stream) {
+            stream.writeInt32(constructor);
+            flags = setFlag(flags, 8, nosound_video);
+            flags = setFlag(flags, 16, force_file);
+            flags = setFlag(flags, 32, spoiler);
+            stream.writeInt32(flags);
+            file.serializeToStream(stream);
+            if (hasFlag(flags, 4)) {
+                thumb.serializeToStream(stream);
+            }
+            stream.writeString(mime_type);
+            Vector.serialize(stream, attributes);
+            if (hasFlag(flags, 1)) {
+                Vector.serialize(stream, stickers);
+            }
+            if (hasFlag(flags, 2)) {
+                stream.writeInt32(ttl_seconds);
+            }
+        }
+    }
+
+    public static class TL_inputMediaDocumentExternal_layer197 extends TL_inputMediaDocumentExternal {
+        public static final int constructor = 0xfb52dc99;
+
+        @Override
+        public void readParams(InputSerializedData stream, boolean exception) {
+            flags = stream.readInt32(exception);
+            spoiler = hasFlag(flags, 2);
+            url = stream.readString(exception);
+            if (hasFlag(flags, 1)) {
+                ttl_seconds = stream.readInt32(exception);
+            }
+        }
+
+        @Override
+        public void serializeToStream(OutputSerializedData stream) {
+            stream.writeInt32(constructor);
+            flags = setFlag(flags, 2, spoiler);
+            stream.writeInt32(flags);
+            stream.writeString(url);
+            if (hasFlag(flags, 1)) {
+                stream.writeInt32(ttl_seconds);
+            }
+        }
+    }
+
+    public static class TL_inputMediaDocument_layer197 extends TL_inputMediaDocument {
+        public static final int constructor = 0x33473058;
+
+        @Override
+        public void readParams(InputSerializedData stream, boolean exception) {
+            flags = stream.readInt32(exception);
+            spoiler = hasFlag(flags, 4);
+            id = InputDocument.TLdeserialize(stream, stream.readInt32(exception), exception);
+            if (hasFlag(flags, 1)) {
+                ttl_seconds = stream.readInt32(exception);
+            }
+            if (hasFlag(flags, 2)) {
+                query = stream.readString(exception);
+            }
+        }
+
+        @Override
+        public void serializeToStream(OutputSerializedData stream) {
+            stream.writeInt32(constructor);
+            flags = setFlag(flags, 4, spoiler);
+            stream.writeInt32(flags);
+            id.serializeToStream(stream);
+            if (hasFlag(flags, 1)) {
+                stream.writeInt32(ttl_seconds);
+            }
+            if (hasFlag(flags, 2)) {
+                stream.writeString(query);
+            }
+        }
+    }
+
+    public static class TL_inputMediaInvoice_layer180 extends TL_inputMediaInvoice {
+        public static final int constructor = 0x8eb5a6d5;
+
+        @Override
+        public void readParams(InputSerializedData stream, boolean exception) {
+            flags = stream.readInt32(exception);
+            title = stream.readString(exception);
+            description = stream.readString(exception);
+            if (hasFlag(flags, 1)) {
+                photo = TL_inputWebDocument.TLdeserialize(stream, stream.readInt32(exception), exception);
+            }
+            invoice = TL_invoice.TLdeserialize(stream, stream.readInt32(exception), exception);
+            payload = stream.readByteArray(exception);
+            provider = stream.readString(exception);
+            provider_data = TL_dataJSON.TLdeserialize(stream, stream.readInt32(exception), exception);
+            if (hasFlag(flags, 2)) {
+                start_param = stream.readString(exception);
+            }
+            if (hasFlag(flags, 4)) {
+                extend_media = InputMedia.TLdeserialize(stream, stream.readInt32(exception), exception);
+            }
+        }
+
+        @Override
+        public void serializeToStream(OutputSerializedData stream) {
+            stream.writeInt32(constructor);
+            stream.writeInt32(flags);
+            stream.writeString(title);
+            stream.writeString(description);
+            if (hasFlag(flags, 1)) {
+                photo.serializeToStream(stream);
+            }
+            invoice.serializeToStream(stream);
+            stream.writeByteArray(payload);
+            stream.writeString(provider);
+            provider_data.serializeToStream(stream);
+            if (hasFlag(flags, 2)) {
+                stream.writeString(start_param);
+            }
+            if (hasFlag(flags, 4)) {
+                extend_media.serializeToStream(stream);
+            }
         }
     }
 
@@ -38320,6 +38979,10 @@ public class TLRPC {
 
     public static class TL_themeDocumentNotModified_layer106 extends TL_theme {
         public static final int constructor = 0x483d270c;
+
+        @Override
+        public void readParams(InputSerializedData stream, boolean exception) {
+        }
 
         public void serializeToStream(OutputSerializedData stream) {
             stream.writeInt32(constructor);
@@ -48385,8 +49048,33 @@ public class TLRPC {
                 case 0xa3d1cb80:
                     result = new TL_reactionCount();
                     break;
+                case TL_reactionCount_layer144.constructor:
+                    result = new TL_reactionCount_layer144();
+                    break;
             }
             return TLdeserialize(ReactionCount.class, result, stream, constructor, exception);
+        }
+    }
+
+    public static class TL_reactionCount_layer144 extends ReactionCount {
+        public static final int constructor = 0x6fb250d1;
+
+        @Override
+        public void readParams(InputSerializedData stream, boolean exception) {
+            flags = stream.readInt32(exception);
+            chosen = hasFlag(flags, 1);
+            TL_reactionEmoji emoji = new TL_reactionEmoji();
+            emoji.emoticon = stream.readString(exception);
+            reaction = emoji;
+            count = stream.readInt32(exception);
+        }
+
+        @Override
+        public void serializeToStream(OutputSerializedData stream) {
+            stream.writeInt32(constructor);
+            stream.writeInt32(setFlag(flags, 1, chosen));
+            stream.writeString(((TL_reactionEmoji) reaction).emoticon);
+            stream.writeInt32(count);
         }
     }
 
@@ -48606,6 +49294,18 @@ public class TLRPC {
                 case TL_userFull_layer123.constructor:
                     result = new TL_userFull_layer123();
                     break;
+                case TL_userFull_layer30.constructor:
+                    result = new TL_userFull_layer30();
+                    break;
+                case TL_userFull_layer48.constructor:
+                    result = new TL_userFull_layer48();
+                    break;
+                case TL_userFull_layer57.constructor:
+                    result = new TL_userFull_layer57();
+                    break;
+                case TL_userFull_layer86.constructor:
+                    result = new TL_userFull_layer86();
+                    break;
             }
             return TLdeserialize(UserFull.class, result, stream, constructor, exception);
         }
@@ -48616,6 +49316,152 @@ public class TLRPC {
                 return ((TL_chatTheme) theme).emoticon;
             }
             return null;
+        }
+    }
+
+    public static class TL_userFull_layer30 extends TL_userFull {
+        public static final int constructor = 0x771095da;
+        private String real_first_name;
+        private String real_last_name;
+
+        @Override
+        public void readParams(InputSerializedData stream, boolean exception) {
+            user = User.TLdeserialize(stream, stream.readInt32(exception), exception);
+            link = TL_contacts_link_layer101.TLdeserialize(stream, stream.readInt32(exception), exception);
+            profile_photo = Photo.TLdeserialize(stream, stream.readInt32(exception), exception);
+            notify_settings = PeerNotifySettings.TLdeserialize(stream, stream.readInt32(exception), exception);
+            blocked = stream.readBool(exception);
+            real_first_name = stream.readString(exception);
+            real_last_name = stream.readString(exception);
+            id = user != null ? user.id : 0;
+        }
+
+        @Override
+        public void serializeToStream(OutputSerializedData stream) {
+            stream.writeInt32(constructor);
+            user.serializeToStream(stream);
+            link.serializeToStream(stream);
+            profile_photo.serializeToStream(stream);
+            notify_settings.serializeToStream(stream);
+            stream.writeBool(blocked);
+            stream.writeString(real_first_name);
+            stream.writeString(real_last_name);
+        }
+    }
+
+    public static class TL_userFull_layer48 extends TL_userFull {
+        public static final int constructor = 0x5a89ac5b;
+
+        @Override
+        public void readParams(InputSerializedData stream, boolean exception) {
+            user = User.TLdeserialize(stream, stream.readInt32(exception), exception);
+            link = TL_contacts_link_layer101.TLdeserialize(stream, stream.readInt32(exception), exception);
+            profile_photo = Photo.TLdeserialize(stream, stream.readInt32(exception), exception);
+            notify_settings = PeerNotifySettings.TLdeserialize(stream, stream.readInt32(exception), exception);
+            blocked = stream.readBool(exception);
+            bot_info = TL_bots.BotInfo.TLdeserialize(stream, stream.readInt32(exception), exception);
+            id = user != null ? user.id : 0;
+        }
+
+        @Override
+        public void serializeToStream(OutputSerializedData stream) {
+            stream.writeInt32(constructor);
+            user.serializeToStream(stream);
+            link.serializeToStream(stream);
+            profile_photo.serializeToStream(stream);
+            notify_settings.serializeToStream(stream);
+            stream.writeBool(blocked);
+            bot_info.serializeToStream(stream);
+        }
+    }
+
+    public static class TL_userFull_layer57 extends TL_userFull {
+        public static final int constructor = 0x5932fc03;
+
+        @Override
+        public void readParams(InputSerializedData stream, boolean exception) {
+            flags = stream.readInt32(exception);
+            blocked = hasFlag(flags, 1);
+            user = User.TLdeserialize(stream, stream.readInt32(exception), exception);
+            if (hasFlag(flags, 2)) {
+                about = stream.readString(exception);
+            }
+            link = TL_contacts_link_layer101.TLdeserialize(stream, stream.readInt32(exception), exception);
+            if (hasFlag(flags, 4)) {
+                profile_photo = Photo.TLdeserialize(stream, stream.readInt32(exception), exception);
+            }
+            notify_settings = PeerNotifySettings.TLdeserialize(stream, stream.readInt32(exception), exception);
+            if (hasFlag(flags, 8)) {
+                bot_info = TL_bots.BotInfo.TLdeserialize(stream, stream.readInt32(exception), exception);
+            }
+            id = user != null ? user.id : 0;
+        }
+
+        @Override
+        public void serializeToStream(OutputSerializedData stream) {
+            stream.writeInt32(constructor);
+            flags = setFlag(flags, 1, blocked);
+            stream.writeInt32(flags);
+            user.serializeToStream(stream);
+            if (hasFlag(flags, 2)) {
+                stream.writeString(about);
+            }
+            link.serializeToStream(stream);
+            if (hasFlag(flags, 4)) {
+                profile_photo.serializeToStream(stream);
+            }
+            notify_settings.serializeToStream(stream);
+            if (hasFlag(flags, 8)) {
+                bot_info.serializeToStream(stream);
+            }
+        }
+    }
+
+    public static class TL_userFull_layer86 extends TL_userFull {
+        public static final int constructor = 0x0f220f3f;
+
+        @Override
+        public void readParams(InputSerializedData stream, boolean exception) {
+            flags = stream.readInt32(exception);
+            blocked = hasFlag(flags, 1);
+            phone_calls_available = hasFlag(flags, 16);
+            phone_calls_private = hasFlag(flags, 32);
+            user = User.TLdeserialize(stream, stream.readInt32(exception), exception);
+            if (hasFlag(flags, 2)) {
+                about = stream.readString(exception);
+            }
+            link = TL_contacts_link_layer101.TLdeserialize(stream, stream.readInt32(exception), exception);
+            if (hasFlag(flags, 4)) {
+                profile_photo = Photo.TLdeserialize(stream, stream.readInt32(exception), exception);
+            }
+            notify_settings = PeerNotifySettings.TLdeserialize(stream, stream.readInt32(exception), exception);
+            if (hasFlag(flags, 8)) {
+                bot_info = TL_bots.BotInfo.TLdeserialize(stream, stream.readInt32(exception), exception);
+            }
+            common_chats_count = stream.readInt32(exception);
+            id = user != null ? user.id : 0;
+        }
+
+        @Override
+        public void serializeToStream(OutputSerializedData stream) {
+            stream.writeInt32(constructor);
+            flags = setFlag(flags, 1, blocked);
+            flags = setFlag(flags, 16, phone_calls_available);
+            flags = setFlag(flags, 32, phone_calls_private);
+            stream.writeInt32(flags);
+            user.serializeToStream(stream);
+            if (hasFlag(flags, 2)) {
+                stream.writeString(about);
+            }
+            link.serializeToStream(stream);
+            if (hasFlag(flags, 4)) {
+                profile_photo.serializeToStream(stream);
+            }
+            notify_settings.serializeToStream(stream);
+            if (hasFlag(flags, 8)) {
+                bot_info.serializeToStream(stream);
+            }
+            stream.writeInt32(common_chats_count);
         }
     }
 
@@ -54045,7 +54891,12 @@ public class TLRPC {
         public int published_date;
 
         public static TL_pageRelatedArticle TLdeserialize(InputSerializedData stream, int constructor, boolean exception) {
-            final TL_pageRelatedArticle result = TL_pageRelatedArticle.constructor != constructor ? null : new TL_pageRelatedArticle();
+            final TL_pageRelatedArticle result;
+            if (constructor == TL_pageRelatedArticle_layer88.constructor) {
+                result = new TL_pageRelatedArticle_layer88();
+            } else {
+                result = constructor == TL_pageRelatedArticle.constructor ? new TL_pageRelatedArticle() : null;
+            }
             return TLdeserialize(TL_pageRelatedArticle.class, result, stream, constructor, exception);
         }
 
@@ -54089,6 +54940,43 @@ public class TLRPC {
             }
             if ((flags & 16) != 0) {
                 stream.writeInt32(published_date);
+            }
+        }
+    }
+
+    public static class TL_pageRelatedArticle_layer88 extends TL_pageRelatedArticle {
+        public static final int constructor = 0xf186f93c;
+
+        @Override
+        public void readParams(InputSerializedData stream, boolean exception) {
+            flags = stream.readInt32(exception);
+            url = stream.readString(exception);
+            webpage_id = stream.readInt64(exception);
+            if (hasFlag(flags, 1)) {
+                title = stream.readString(exception);
+            }
+            if (hasFlag(flags, 2)) {
+                description = stream.readString(exception);
+            }
+            if (hasFlag(flags, 4)) {
+                photo_id = stream.readInt64(exception);
+            }
+        }
+
+        @Override
+        public void serializeToStream(OutputSerializedData stream) {
+            stream.writeInt32(constructor);
+            stream.writeInt32(flags);
+            stream.writeString(url);
+            stream.writeInt64(webpage_id);
+            if (hasFlag(flags, 1)) {
+                stream.writeString(title);
+            }
+            if (hasFlag(flags, 2)) {
+                stream.writeString(description);
+            }
+            if (hasFlag(flags, 4)) {
+                stream.writeInt64(photo_id);
             }
         }
     }
@@ -61434,8 +62322,105 @@ public class TLRPC {
                 case TL_inputStorePaymentAuthCode.constructor:
                     result = new TL_inputStorePaymentAuthCode();
                     break;
+                case TL_inputStorePaymentStars_layer184.constructor:
+                    result = new TL_inputStorePaymentStars_layer184();
+                    break;
+                case TL_inputStorePaymentPremiumGiveaway_layer167.constructor:
+                    result = new TL_inputStorePaymentPremiumGiveaway_layer167();
+                    break;
+                case TL_inputStorePaymentPremiumGiftCode_layer189.constructor:
+                    result = new TL_inputStorePaymentPremiumGiftCode_layer189();
+                    break;
             }
             return TLdeserialize(InputStorePaymentPurpose.class, result, stream, constructor, exception);
+        }
+    }
+
+    public static class TL_inputStorePaymentStars_layer184 extends TL_inputStorePaymentStarsTopup {
+        public static final int constructor = 0x4f0ee8df;
+        private int flags;
+
+        @Override
+        public void readParams(InputSerializedData stream, boolean exception) {
+            flags = stream.readInt32(exception);
+            stars = stream.readInt64(exception);
+            currency = stream.readString(exception);
+            amount = stream.readInt64(exception);
+        }
+
+        @Override
+        public void serializeToStream(OutputSerializedData stream) {
+            stream.writeInt32(constructor);
+            stream.writeInt32(flags);
+            stream.writeInt64(stars);
+            stream.writeString(currency);
+            stream.writeInt64(amount);
+        }
+    }
+
+    public static class TL_inputStorePaymentPremiumGiveaway_layer167 extends TL_inputStorePaymentPremiumGiveaway {
+        public static final int constructor = 0x7c9375e6;
+
+        @Override
+        public void readParams(InputSerializedData stream, boolean exception) {
+            flags = stream.readInt32(exception);
+            only_new_subscribers = hasFlag(flags, 1);
+            boost_peer = InputPeer.TLdeserialize(stream, stream.readInt32(exception), exception);
+            if (hasFlag(flags, 2)) {
+                additional_peers = Vector.deserialize(stream, InputPeer::TLdeserialize, exception);
+            }
+            if (hasFlag(flags, 4)) {
+                countries_iso2 = Vector.deserializeString(stream, exception);
+            }
+            random_id = stream.readInt64(exception);
+            until_date = stream.readInt32(exception);
+            currency = stream.readString(exception);
+            amount = stream.readInt64(exception);
+        }
+
+        @Override
+        public void serializeToStream(OutputSerializedData stream) {
+            stream.writeInt32(constructor);
+            flags = setFlag(flags, 1, only_new_subscribers);
+            stream.writeInt32(flags);
+            boost_peer.serializeToStream(stream);
+            if (hasFlag(flags, 2)) {
+                Vector.serialize(stream, additional_peers);
+            }
+            if (hasFlag(flags, 4)) {
+                Vector.serializeString(stream, countries_iso2);
+            }
+            stream.writeInt64(random_id);
+            stream.writeInt32(until_date);
+            stream.writeString(currency);
+            stream.writeInt64(amount);
+        }
+    }
+
+    public static class TL_inputStorePaymentPremiumGiftCode_layer189 extends TL_inputStorePaymentPremiumGiftCode {
+        public static final int constructor = 0xa3805f3f;
+
+        @Override
+        public void readParams(InputSerializedData stream, boolean exception) {
+            flags = stream.readInt32(exception);
+            users = Vector.deserialize(stream, InputUser::TLdeserialize, exception);
+            if (hasFlag(flags, 1)) {
+                boost_peer = InputPeer.TLdeserialize(stream, stream.readInt32(exception), exception);
+            }
+            currency = stream.readString(exception);
+            amount = stream.readInt64(exception);
+        }
+
+        @Override
+        public void serializeToStream(OutputSerializedData stream) {
+            stream.writeInt32(constructor);
+            stream.writeInt32(flags);
+            Vector.serialize(stream, users);
+            if (hasFlag(flags, 1)) {
+                boost_peer.serializeToStream(stream);
+            }
+            stream.writeString(currency);
+            stream.writeInt64(amount);
         }
     }
 
@@ -71766,20 +72751,59 @@ public class TLRPC {
     public static class TL_inputReplyToStory_layer173 extends TL_inputReplyToStory {
         public static final int constructor = 0x15b0f283;
 
+        private InputUser legacyUser;
+
         public void readParams(InputSerializedData stream, boolean exception) {
-            InputUser user_id = InputUser.TLdeserialize(stream, stream.readInt32(exception), exception);
-            peer = new TL_inputPeerUser();
-            peer.user_id = user_id.user_id;
-            peer.access_hash = user_id.access_hash;
+            legacyUser = InputUser.TLdeserialize(stream, stream.readInt32(exception), exception);
+            if (legacyUser == null) {
+                return;
+            }
+            if (legacyUser instanceof TL_inputUserSelf) {
+                peer = new TL_inputPeerSelf();
+            } else if (legacyUser instanceof TL_inputUserEmpty) {
+                peer = new TL_inputPeerEmpty();
+            } else if (legacyUser instanceof TL_inputUserFromMessage) {
+                final TL_inputUserFromMessage input = (TL_inputUserFromMessage) legacyUser;
+                peer = new TL_inputPeerUserFromMessage();
+                peer.peer = input.peer;
+                peer.msg_id = input.msg_id;
+                peer.user_id = input.user_id;
+            } else if (legacyUser instanceof TL_inputUserFromMessage_layer132) {
+                final TL_inputUserFromMessage_layer132 input = (TL_inputUserFromMessage_layer132) legacyUser;
+                peer = new TL_inputPeerUserFromMessage();
+                peer.peer = input.peer;
+                peer.msg_id = input.msg_id;
+                peer.user_id = input.user_id;
+            } else {
+                peer = new TL_inputPeerUser();
+                peer.user_id = legacyUser.user_id;
+                peer.access_hash = legacyUser.access_hash;
+            }
             story_id = stream.readInt32(exception);
         }
 
         public void serializeToStream(OutputSerializedData stream) {
             stream.writeInt32(constructor);
-            TL_inputPeerUser user_id = new TL_inputPeerUser();
-            user_id.user_id = peer.user_id;
-            user_id.access_hash = peer.access_hash;
-            user_id.serializeToStream(stream);
+            InputUser user = legacyUser;
+            if (user == null) {
+                if (peer instanceof TL_inputPeerSelf) {
+                    user = new TL_inputUserSelf();
+                } else if (peer instanceof TL_inputPeerEmpty) {
+                    user = new TL_inputUserEmpty();
+                } else if (peer instanceof TL_inputPeerUserFromMessage) {
+                    final TL_inputUserFromMessage input = new TL_inputUserFromMessage();
+                    input.peer = peer.peer;
+                    input.msg_id = peer.msg_id;
+                    input.user_id = peer.user_id;
+                    user = input;
+                } else {
+                    final TL_inputUser input = new TL_inputUser();
+                    input.user_id = peer.user_id;
+                    input.access_hash = peer.access_hash;
+                    user = input;
+                }
+            }
+            user.serializeToStream(stream);
             stream.writeInt32(story_id);
         }
     }
@@ -73623,6 +74647,10 @@ public class TLRPC {
     public static class TL_messageActionStarGift_layer211 extends TL_messageActionStarGift {
         public static final int constructor = 0x4717e8a4;
 
+        protected int wireConstructor() {
+            return constructor;
+        }
+
         @Override
         public void readParams(InputSerializedData stream, boolean exception) {
             flags = stream.readInt32(exception);
@@ -73657,7 +74685,7 @@ public class TLRPC {
         }
 
         public void serializeToStream(OutputSerializedData stream) {
-            stream.writeInt32(constructor);
+            stream.writeInt32(wireConstructor());
             flags = name_hidden ? (flags | 1) : (flags &~ 1);
             flags = saved ? (flags | 4) : (flags &~ 4);
             flags = converted ? (flags | 8) : (flags &~ 8);
@@ -73687,6 +74715,15 @@ public class TLRPC {
                 peer.serializeToStream(stream);
                 stream.writeInt64(saved_id);
             }
+        }
+    }
+
+    public static class TL_messageActionStarGift_telegram_layer211 extends TL_messageActionStarGift_layer211 {
+        public static final int constructor = 0x4717e8a5;
+
+        @Override
+        protected int wireConstructor() {
+            return constructor;
         }
     }
 
