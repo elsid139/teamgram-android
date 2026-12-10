@@ -20,6 +20,7 @@ import kotlin.reflect.KClass
 import kotlin.reflect.KType
 import kotlin.reflect.full.memberProperties
 import kotlin.test.assertEquals
+import kotlin.test.assertTrue
 
 open class BaseSchemeTest {
     companion object {
@@ -80,27 +81,20 @@ open class BaseSchemeTest {
         test: ConnectionsManager.INativeTlTest,
         builder: ((ConfigurationBuilder) -> Unit)
     ) {
-        createConfigs(clazz, builder).forEachIndexed { index, config ->
+        createConfigs(clazz, builder).forEach { config ->
             @Suppress("DEPRECATION_ERROR")
             val generated = fixture.create(clazz, config) as TlGen_Object
-
-            try {
-                buffer.reuse()
-                buffer = NativeByteBuffer(1024 * 1024)
-
-                generated.serializeToStream(buffer)
-                buffer.rewind()
-                val success = ConnectionsManager.testNativeTlScheme(buffer, test)
-                if (!success) {
-                    println(generated)
-                }
-
-                assert(success)
-            } catch (t: Throwable) {
-                println(generated.toString())
-                throw t
-            }
+            test_TLdeserializeNative(generated, test)
         }
+    }
+
+    protected fun test_TLdeserializeNative(generated: TlGen_Object, test: ConnectionsManager.INativeTlTest) {
+        buffer.reuse()
+        buffer = NativeByteBuffer(1024 * 1024)
+
+        generated.serializeToStream(buffer)
+        buffer.rewind()
+        assertTrue(ConnectionsManager.testNativeTlScheme(buffer, test), generated.toString())
     }
 
     class SafeRecursionStrategy(private val fixture: Fixture) : RecursionStrategy {

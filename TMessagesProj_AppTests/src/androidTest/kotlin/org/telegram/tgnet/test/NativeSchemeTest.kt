@@ -3,42 +3,53 @@ package org.telegram.tgnet.test
 import com.appmattus.kotlinfixture.config.ConfigurationBuilder
 import org.junit.Test
 import org.telegram.tgnet.ConnectionsManager
+import org.telegram.tgnet.model.generated.TlGen_DataJSON
 import org.telegram.tgnet.model.generated.TlGen_EmojiStatus
+import org.telegram.tgnet.model.generated.TlGen_InputUser
 import org.telegram.tgnet.model.generated.TlGen_MessageEntity
 import org.telegram.tgnet.model.generated.TlGen_PeerColor
 import org.telegram.tgnet.model.generated.TlGen_auth_Authorization
+import org.telegram.tgnet.model.generated.TlGen_help_TermsOfService
 
 class NativeSchemeTest : BaseSchemeTest() {
     @Test
     fun test_authReq() {
-        val configuration = ConfigurationBuilder().apply {
-            filter<TlGen_MessageEntity> { filter {
-                it is TlGen_MessageEntity.TL_messageEntityTextUrl ||
-                it is TlGen_MessageEntity.TL_messageEntityBotCommand ||
-                it is TlGen_MessageEntity.TL_messageEntityEmail ||
-                it is TlGen_MessageEntity.TL_messageEntityPre ||
-                it is TlGen_MessageEntity.TL_messageEntityUnknown ||
-                it is TlGen_MessageEntity.TL_messageEntityUrl ||
-                it is TlGen_MessageEntity.TL_messageEntityItalic ||
-                it is TlGen_MessageEntity.TL_messageEntityMention ||
-                it is TlGen_MessageEntity.TL_messageEntityMentionName ||
-                it is TlGen_MessageEntity.TL_inputMessageEntityMentionName ||
-                it is TlGen_MessageEntity.TL_messageEntityCashtag ||
-                it is TlGen_MessageEntity.TL_messageEntityBold ||
-                it is TlGen_MessageEntity.TL_messageEntityHashtag ||
-                it is TlGen_MessageEntity.TL_messageEntityCode ||
-                it is TlGen_MessageEntity.TL_messageEntityStrike ||
-                it is TlGen_MessageEntity.TL_messageEntityBlockquote ||
-                it is TlGen_MessageEntity.TL_messageEntityUnderline ||
-                it is TlGen_MessageEntity.TL_messageEntityPhone
-            } }
-        }.build()
-
-        test_TLdeserializeNative(TlGen_auth_Authorization.TL_auth_authorizationSignUpRequired::class, ConnectionsManager::native_test_AuthAuthorization) { b ->
-            b.factory<TlGen_MessageEntity> {
-                @Suppress("DEPRECATION_ERROR")
-                fixture.create(TlGen_MessageEntity::class, configuration) as TlGen_MessageEntity
-            }
+        // Use concrete entities so the Android test does not need JVM classpath scanning.
+        val entities = listOf(
+            TlGen_MessageEntity.TL_messageEntityTextUrl(0, 5, "https://example.org"),
+            TlGen_MessageEntity.TL_messageEntityBotCommand(0, 5),
+            TlGen_MessageEntity.TL_messageEntityEmail(0, 5),
+            TlGen_MessageEntity.TL_messageEntityPre(0, 5, "text"),
+            TlGen_MessageEntity.TL_messageEntityUnknown(0, 5),
+            TlGen_MessageEntity.TL_messageEntityUrl(0, 5),
+            TlGen_MessageEntity.TL_messageEntityItalic(0, 5),
+            TlGen_MessageEntity.TL_messageEntityMention(0, 5),
+            TlGen_MessageEntity.TL_messageEntityMentionName(0, 5, 123L),
+            TlGen_MessageEntity.TL_inputMessageEntityMentionName(0, 5, TlGen_InputUser.TL_inputUser(123L, 456L)),
+            TlGen_MessageEntity.TL_messageEntityCashtag(0, 5),
+            TlGen_MessageEntity.TL_messageEntityBold(0, 5),
+            TlGen_MessageEntity.TL_messageEntityHashtag(0, 5),
+            TlGen_MessageEntity.TL_messageEntityCode(0, 5),
+            TlGen_MessageEntity.TL_messageEntityStrike(0, 5),
+            TlGen_MessageEntity.TL_messageEntityBlockquote(false, 0, 5),
+            TlGen_MessageEntity.TL_messageEntityUnderline(0, 5),
+            TlGen_MessageEntity.TL_messageEntityPhone(0, 5),
+        )
+        val terms = TlGen_help_TermsOfService.TL_help_termsOfService(
+            popup = false,
+            id = TlGen_DataJSON.TL_dataJSON("{}"),
+            text = "Terms of service",
+            entities = emptyList(),
+            min_age_confirm = null,
+        )
+        val termCases = listOf(null, terms) + entities.map { entity ->
+            terms.copy(popup = true, entities = listOf(entity), min_age_confirm = 18)
+        }
+        termCases.forEach { termsOfService ->
+            test_TLdeserializeNative(
+                TlGen_auth_Authorization.TL_auth_authorizationSignUpRequired(termsOfService),
+                ConnectionsManager::native_test_AuthAuthorization,
+            )
         }
     }
 
