@@ -34,6 +34,14 @@
 #include "ProxyCheckInfo.h"
 #include "Handshake.h"
 
+#if __has_include("teamgram_server_host.h")
+#include "teamgram_server_host.h"
+#endif
+
+#ifndef TEAMGRAM_SERVER_HOST
+#define TEAMGRAM_SERVER_HOST "43.155.11.190"
+#endif
+
 #ifdef ANDROID
 #include <jni.h>
 JavaVM *javaVm = nullptr;
@@ -1817,7 +1825,7 @@ void ConnectionsManager::initDatacenters() {
     if (!testBackend) {
         if (datacenters.find(1) == datacenters.end()) {
             datacenter = new Datacenter(instanceNum, 1);
-            datacenter->addAddressAndPort("43.155.11.190", 10443, 0, "");
+            datacenter->addAddressAndPort(TEAMGRAM_SERVER_HOST, 10443, 0, "");
             // datacenter->addAddressAndPort("149.154.175.50", 443, 0, "");
             // datacenter->addAddressAndPort("2001:b28:f23d:f001:0000:0000:0000:000a", 443, 1, "");
             datacenters[1] = datacenter;
@@ -1856,7 +1864,7 @@ void ConnectionsManager::initDatacenters() {
     } else {
         if (datacenters.find(1) == datacenters.end()) {
             datacenter = new Datacenter(instanceNum, 1);
-            datacenter->addAddressAndPort("43.155.11.190", 10443, 0, "");
+            datacenter->addAddressAndPort(TEAMGRAM_SERVER_HOST, 10443, 0, "");
             // datacenter->addAddressAndPort("149.154.175.40", 443, 0, "");
             // datacenter->addAddressAndPort("2001:b28:f23d:f001:0000:0000:0000:000e", 443, 1, "");
             datacenters[1] = datacenter;
